@@ -28,10 +28,29 @@ std::vector<std::pair<std::uint64_t, std::uint64_t>> generateInput(std::size_t n
 	return v;
 }
 
+void addTestCases(std::vector<std::pair<std::uint64_t, std::uint64_t>>& oInput)
+{
+	std::vector<std::pair<std::uint64_t, std::uint64_t>> testCases = {
+		{ std::numeric_limits<std::uint64_t>::max(), std::numeric_limits<std::uint64_t>::max() },
+		{ 0, 0 },
+		{ 0, 1 }, { 1, 0 },
+		{ 0, std::numeric_limits<std::uint64_t>::max() }, { std::numeric_limits<std::uint64_t>::max(), 0 },
+		{ 10'000, 9'999 }, { 9'999, 10'000 },
+		{ 1, 10'000 }, { 10'000, 1 },
+		{ 5, 10 },
+		{ 99991, 99989 }
+	};
+
+	for (std::size_t i{}; i < testCases.size(); ++i)
+	{
+		oInput[i] = testCases[i];
+	}
+}
+
 int main() 
 {
 	auto input = generateInput(inputSize);
-	input[0] = { std::numeric_limits<std::uint64_t>::max() , std::numeric_limits<std::uint64_t>::max() };
+	addTestCases(input);
 
 	gcdTimer("STD::GCD", gcdStd, input);
 	// gcdTimer("NAIVE APPROACH", gcdNaive, input);

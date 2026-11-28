@@ -218,7 +218,7 @@ std::uint64_t gcdBoost(std::uint64_t a, std::uint64_t b)
 * Return a multiplied by the power of 2 saved prior to the main loop.
 * 
 * Sedjelmaci, S. M. (2009). The Mixed Binary Euclid Algorithm. Electronic 
-* Notes in Discrete Mathematics, 35, 169–176.
+* Notes in Discrete Mathematics, 35, 169-176.
 */
 std::uint64_t gcdSedjelmaci(std::uint64_t a, std::uint64_t b)
 {

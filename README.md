@@ -60,7 +60,7 @@ This algorithm is one which can be selected by the Boost Library's implementatio
 of the gcd function.
 
 Sedjelmaci, S. M. (2009). The Mixed Binary Euclid Algorithm. Electronic Notes in 
-Discrete Mathematics, 35, 169–176.
+Discrete Mathematics, 35, 169-176.
 
 # Results
 Results may vary by set-up, but for me, typically Stein's Algorithm was quickest,
