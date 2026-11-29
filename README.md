@@ -1,7 +1,10 @@
-# The 2300-Year Search for Faster Greatest Common Divisor Algorithms
+# 2000+ Years of Searching for Faster Greatest Common Divisor Algorithms
 This repo consists of several implementations of algorithms for finding the 
 greatest common divisor of two unsigned 64-bit integer inputs. These can be 
 found in gcdImpls.cpp.
+
+The full tutorial and explanations can be found in my 
+[YouTube Video](https://www.youtube.com/watch?v=DemGNkWeu7A).
 
 main.cpp times each implementation against solving the GCD of 10 million pairs 
 of integers in the range 0 to UINT64's maximum value.
@@ -45,11 +48,15 @@ Ancient China. This involves repeatedly applying the following properties until
 one value is 0:
 * gcd(2a, 2b) = 2 x gcd(a, b)
 * gcd(a, 2b) = gcd(a, b), where a is odd.
+* gcd(2a, b) = gcd(a, b), where b is odd.
 
-b is replaced with a - b to make it even before looping again. As this algorithm 
-doesn't need modulo, it instead takes advantage of relatively fast operations -
-bit shifts and subtractions. A version where the subtraction is replaced with 
-modulo is included for comparison purposes.
+The implementation in this repo first strips common factors of two from both a
+and b. Then it makes a odd prior to starting the loop. Inside the loop, b is 
+made odd before replacing it with a - b to make it even before looping again. 
+
+As this algorithm doesn't need modulo, it instead takes advantage of relatively 
+fast operations - bit shifts and subtractions. A version where the subtraction 
+is replaced with modulo is included for comparison purposes.
 
 ## The Mixed Binary Euclid Algorithm
 Described by Sedjelmaci in 2009. This approach combines the Binary GCD Algorithm
